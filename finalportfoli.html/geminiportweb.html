@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atchayan S | ECE & Web Design Portfolio</title>
+  <link rel="stylesheet" href="geminiport.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="geminiport.css"
+</head>
+<body>
+
+  <!-- ================= WELCOME SPLASH SCREEN ================= -->
+  <div id="welcome-screen" class="welcome-overlay">
+    <div class="circuit-grid"></div>
+    <div class="welcome-content">
+      <div class="chip-badge">
+        <span class="pulse-dot"></span>
+        <span>ECE HARDWARE × WEB DESIGN</span>
+      </div>
+
+      <!-- Custom Silicon IC + Web Bracket SVG Symbol -->
+      <div class="welcome-logo" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="18" width="36" height="36" rx="8" stroke="#38BDF8" stroke-width="2.5" fill="#0F172A"/>
+          <path d="M27 10V18M36 10V18M45 10V18M27 54V62M36 54V62M45 54V62M10 27H18M10 36H18M10 45H18M54 27H62M54 36H62M54 45H62" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M32 30L26 36L32 42M40 30L46 36L40 42" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h1>Welcome to Portfolio</h1>
+      <p class="welcome-subtitle">
+        <strong>Atchayan S</strong> — Bridging Silicon-Level Electronics & Clean Web Interfaces
+      </p>
+
+      <button id="enter-btn" class="enter-btn" type="button">
+        <span>Enter Portfolio</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= MAIN PORTFOLIO WRAPPER ================= -->
+  <div id="main-portfolio" class="main-hidden">
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+      <a href="#home" class="brand-logo">
+        <svg width="32" height="32" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="18" width="36" height="36" rx="8" stroke="#38BDF8" stroke-width="3" fill="#0F172A"/>
+          <path d="M27 10V18M36 10V18M45 10V18M27 54V62M36 54V62M45 54V62M10 27H18M10 36H18M10 45H18M54 27H62M54 36H62M54 45H62" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M32 30L26 36L32 42M40 30L46 36L40 42" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>ATCHAYAN<span class="accent">.S</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- 1. HOME SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-inner">
+        <p class="mono-tag">// ECE UNDERGRADUATE • VLSI ENTHUSIAST • WEB DESIGNER</p>
+        <h2>Hi, I'm <span class="gradient-text">Atchayan S</span></h2>
+        <p class="hero-desc">
+          Second-year Electronics & Communication Engineering student crafting hardware-driven solutions,
+          digital circuit architectures, and responsive modern web experiences.
+        </p>
+        <div class="hero-actions">
+          <a href="#gallery" class="btn-primary">Explore Gallery</a>
+          <a href="#contact" class="btn-secondary">Send Enquiries</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="section container">
+      <div class="section-header">
+        <span class="mono-tag">01. PROFILE</span>
+        <h3>About Me</h3>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <p>
+            I am a second-year <strong>B.E. Electronics and Communication Engineering</strong> student at
+            <strong>Kongunadu College of Engineering and Technology</strong>, Trichy (Current CGPA: <strong>8.12</strong>).
+            My dual interest spans <strong>VLSI & Embedded Systems</strong> on the hardware side and
+            <strong>Front-End Web Design</strong> on the software side.
+          </p>
+          <p>
+            From designing precision sensor-fusion architectures to building clean, accessible web interfaces,
+            I focus on precision, structure, and real-world usability.
+          </p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-box">
+            <h4>Education</h4>
+            <ul>
+              <li><strong>B.E. ECE (2025 – 2029)</strong> — KNCET, Thottiam | CGPA: 8.12</li>
+              <li><strong>HSC (2025)</strong> — National College Higher Secondary School | 85.67%</li>
+            </ul>
+          </div>
+
+          <div class="highlight-box">
+            <h4>Key Milestones</h4>
+            <ul>
+              <li><strong>SIH 2026 & Vishwakarma Awards:</strong> Shortlisted for Project P.E.G.A.S.U.S</li>
+              <li><strong>SWAYAM Plus (IIT Bombay):</strong> 100% Score in Introduction to Computers</li>
+              <li><strong>Workshops:</strong> Industrial Automation (Kanam '26) & Embedded Systems</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GALLERY SECTION -->
+    <section id="gallery" class="section container">
+      <div class="section-header">
+        <span class="mono-tag">02. SHOWCASE</span>
+        <h3>Project & Work Gallery</h3>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <div class="card-banner"><span>01 // DEFENSE & EMBEDDED</span></div>
+          <div class="card-body">
+            <h4>Project P.E.G.A.S.U.S (SIH 2026)</h4>
+            <p>
+              Precision guidance kit and smart electronic fuze architecture for 155mm artillery shells
+              integrating NAVIC and 6-axis IMU sensor fusion with fin actuation.
+            </p>
+            <div class="tags">
+              <span>Sensor Fusion</span><span>Embedded</span><span>SIH 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="card-banner"><span>02 // IOT ARCHITECTURE</span></div>
+          <div class="card-body">
+            <h4>IoT System Architecture</h4>
+            <p>
+              Technical report and interactive HTML presentation detailing layered IoT infrastructure,
+              edge sensor networks, and smart telemetry workflows.
+            </p>
+            <div class="tags">
+              <span>IoT</span><span>System Design</span><span>HTML Slides</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="card-banner"><span>03 // OPTICAL COMM</span></div>
+          <div class="card-body">
+            <h4>Li-Fi Technology Research</h4>
+            <p>
+              Co-authored technical paper exploring Light Fidelity (Li-Fi) high-speed wireless data
+              transmission through visible light illumination.
+            </p>
+            <div class="tags">
+              <span>Li-Fi</span><span>Research</span><span>ECE</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="card-banner"><span>04 // CLEAN ENERGY</span></div>
+          <div class="card-body">
+            <h4>Hydrogen – Fuel of the Future</h4>
+            <p>
+              Technical analysis covering green hydrogen generation methodologies, storage challenges,
+              and fuel-cell power integration.
+            </p>
+            <div class="tags">
+              <span>Fuel Cells</span><span>Green Tech</span><span>Paper</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS SECTION -->
+    <section id="skills" class="section container">
+      <div class="section-header">
+        <span class="mono-tag">03. CAPABILITIES</span>
+        <h3>Technical & Design Skills</h3>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h4>Core ECE & Hardware</h4>
+          <div class="skill-pills">
+            <span>VLSI Design (Foundations)</span>
+            <span>Digital & Analog Electronics</span>
+            <span>Embedded Systems</span>
+            <span>Signals & Systems</span>
+            <span>Sensor Fusion</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h4>Programming & Web Design</h4>
+          <div class="skill-pills">
+            <span>HTML5 & CSS3</span>
+            <span>Responsive UI Design</span>
+            <span>C Programming</span>
+            <span>C++</span>
+            <span>Python</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h4>EDA, Simulation & Tools</h4>
+          <div class="skill-pills">
+            <span>KiCad (PCB Design)</span>
+            <span>GNU Octave</span>
+            <span>Arduino IDE</span>
+            <span>Tinkercad</span>
+            <span>AutoCAD</span>
+            <span>VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT & ENQUIRIES SECTION -->
+    <section id="contact" class="section container">
+      <div class="section-header">
+        <span class="mono-tag">04. GET IN TOUCH</span>
+        <h3>Contact & Enquiries</h3>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Direct Contact & Social Links -->
+        <div class="contact-info">
+          <p class="contact-lead">
+            Open to internships, hardware/web collaborations, and technical discussions. Reach out directly or drop an enquiry.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="label">Location:</span>
+              <span>Trichy, Tamil Nadu, India</span>
+            </li>
+            <li>
+              <span class="label">Phone:</span>
+              <a href="tel:+918825412593">+91 88254 12593</a>
+            </li>
+            <li>
+              <span class="label">Email:</span>
+              <a href="mailto:atchayanpillai@gmail.com">atchayanpillai@gmail.com</a>
+            </li>
+            <li>
+              <span class="label">LinkedIn:</span>
+              <a href="https://www.linkedin.com/in/atchayan-s-5aa9a8377" target="_blank" rel="noopener">linkedin.com/in/atchayan-s-5aa9a8377</a>
+            </li>
+            <li>
+              <span class="label">Instagram:</span>
+              <a href="https://www.instagram.com/_atchayan._" target="_blank" rel="noopener">@_atchayan._</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- User Enquiry Form -->
+        <form class="enquiry-form" id="enquiry-form">
+          <h4>Send an Enquiry</h4>
+
+          <div class="form-group">
+            <label for="user-name">Full Name</label>
+            <input type="text" id="user-name" name="name" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="user-contact">Contact Details (Email or Phone)</label>
+            <input type="text" id="user-contact" name="contact" placeholder="you@example.com or +91 XXXXX XXXXX" required />
+          </div>
+
+          <div class="form-group">
+            <label for="user-enquiry">Enquiry / Message</label>
+            <textarea id="user-enquiry" name="enquiry" rows="4" placeholder="Write your enquiry, project idea, or feedback..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary submit-btn">Submit Enquiry</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>© 2026 Atchayan S • ECE & Web Design Portfolio • Instagram: <a href="https://www.instagram.com/_atchayan._" target="_blank" rel="noopener">@_atchayan._</a></p>
+    </footer>
+  </div>
+ <script>
+    const enterBtn = document.getElementById('enter-btn');
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const mainPortfolio = document.getElementById('main-portfolio');
+
+    enterBtn.addEventListener('click', () => {
+      welcomeScreen.classList.add('fade-out');
+      mainPortfolio.classList.remove('main-hidden');
+      setTimeout(() => {
+        welcomeScreen.style.display = 'none';
+      }, 550);
+    });
+
+    // Connect Form to Python Backend
+    const enquiryForm = document.getElementById('enquiry-form');
+    const formStatus = document.getElementById('form-status');
+
+    enquiryForm.addEventListener('submit', async (e) => {
+      e.preventDefault(); // Stop the page from refreshing
+
+      // 1. Pack the user's input into a neat box (JSON)
+      const payload = {
+        name: document.getElementById('user-name').value.trim(),
+        contact: document.getElementById('user-contact').value.trim(),
+        enquiry: document.getElementById('user-enquiry').value.trim()
+      };
+
+      formStatus.textContent = "Sending securely...";
+
+      try {
+        // 2. Send the box to your Python backend (/api/enquiry)
+        const response = await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        // 3. Show the backend's reply to the user
+        if (response.ok) {
+          formStatus.textContent = `Thank you, ${payload.name}! Your enquiry has been saved.`;
+          enquiryForm.reset();
+        } else {
+          formStatus.textContent = `Error: ${result.error}`;
+        }
+      } catch (err) {
+        formStatus.textContent = "Could not connect to the server. Try again later.";
+      }
+    });
+  </script>
+</body>
+</html>
