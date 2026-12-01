@@ -6,20 +6,22 @@ from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from dotenv import load_dotenv
 
-# 1. Load secret password from pass.env
-load_dotenv("pass.env")
+# 1. Exact folder paths (Online server-ku romba mukkiyam)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "enquiries.db")
+
+load_dotenv(os.path.join(BASE_DIR, "pass.env"))
 ADMIN_SECRET = os.getenv("ADMIN_SECRET", "change-this-password")
 
-app = Flask(__name__, static_folder=".")
-# Session lock key (keeps your admin login secure)
-app.secret_key = os.getenv("FLASK_SECRET_KEY", os.urandom(24))
+app = Flask(__name__, static_folder=BASE_DIR)
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "atchayan-portfolio-session-lock-2026")
 
 # 2. Anti-Spam Guard
 limiter = Limiter(get_remote_address, app=app, default_limits=["200 per day"])
 
 # 3. Initialize Database
 def init_db():
-    with sqlite3.connect("enquiries.db") as conn:
+    with sqlite3.connect(DB_PATH) as conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS enquiries (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -35,13 +37,13 @@ init_db()
 # 4. Serve Front-End
 @app.route("/")
 def serve_home():
-    return send_from_directory(".", "geminiportweb.html")
+    return send_from_directory(BASE_DIR, "geminiportweb.html")
 
 @app.route("/<path:filename>")
 def serve_static(filename):
     if filename in ["pass.env", ".env", "app.py", "enquiries.db"]:
         return "Access Denied", 403
-    return send_from_directory(".", filename)
+    return send_from_directory(BASE_DIR, filename)
 
 # 5. Receive User Enquiries
 @app.route("/api/enquiry", methods=["POST"])
@@ -60,7 +62,7 @@ def save_enquiry():
     if len(name) > 100 or len(contact) > 100 or len(message) > 1000:
         return jsonify({"error": "Text is too long"}), 400
 
-    with sqlite3.connect("enquiries.db") as conn:
+    with sqlite3.connect(DB_PATH) as conn:
         conn.execute(
             "INSERT INTO enquiries (name, contact, message) VALUES (?, ?, ?)",
             (name, contact, message)
@@ -68,12 +70,11 @@ def save_enquiry():
 
     return jsonify({"status": "success", "message": "Enquiry saved securely!"}), 201
 
-# 6. Secure Admin Login & Dashboard (No password in URL!)
+# 6. Secure Admin Login & Dashboard
 @app.route("/admin", methods=["GET", "POST"])
 def admin_panel():
     error_msg = ""
 
-    # Handle Login Form Submit
     if request.method == "POST":
         entered_password = request.form.get("password", "")
         if entered_password == ADMIN_SECRET:
@@ -82,7 +83,6 @@ def admin_panel():
         else:
             error_msg = "<p style='color:#f87171; margin-top:10px;'>Wrong password! Try again.</p>"
 
-    # If NOT logged in -> Show Login Box
     if not session.get("admin_logged_in"):
         return f"""
         <html>
@@ -101,8 +101,7 @@ def admin_panel():
         </html>
         """
 
-    # If logged in -> Show Enquiries Table + Logout Button
-    with sqlite3.connect("enquiries.db") as conn:
+    with sqlite3.connect(DB_PATH) as conn:
         rows = conn.execute(
             "SELECT id, name, contact, message, created_at FROM enquiries ORDER BY id DESC"
         ).fetchall()
