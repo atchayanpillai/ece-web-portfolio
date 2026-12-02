@@ -1,0 +1,4 @@
+pass.env
+pass.env.example
+.gitignore
+*.db

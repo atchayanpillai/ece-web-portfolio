@@ -515,6 +515,11 @@ body {
   margin-top: 0.4rem;
 }
 
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 .form-status {
   margin-top: 0.8rem;
   font-size: 0.9rem;

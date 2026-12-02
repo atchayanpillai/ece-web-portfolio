@@ -1,0 +1,13 @@
+# Secrets & local environment files
+pass.env
+.env
+*.env
+!pass.env.example
+
+# SQLite database & Python cache
+enquiries.db
+*.db
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="geminiport.css"
 </head>
 <body>
 
@@ -316,9 +315,10 @@
       }, 550);
     });
 
-    // Connect Form to Python Backend
+    // Connect Form to PHP Backend
     const enquiryForm = document.getElementById('enquiry-form');
     const formStatus = document.getElementById('form-status');
+    const submitBtn = enquiryForm.querySelector('.submit-btn');
 
     enquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault(); // Stop the page from refreshing
@@ -330,27 +330,33 @@
         enquiry: document.getElementById('user-enquiry').value.trim()
       };
 
+      submitBtn.disabled = true;
       formStatus.textContent = "Sending securely...";
 
       try {
-        // 2. Send the box to your Python backend (/api/enquiry)
-        const response = await fetch('/api/enquiry', {
+        // 2. Send the box to your PHP backend (/api/enquiry.php)
+        const response = await fetch('/api/enquiry.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
 
-        const result = await response.json();
+        const contentType = response.headers.get('content-type') || '';
+        const result = contentType.includes('application/json') ? await response.json() : {};
 
         // 3. Show the backend's reply to the user
         if (response.ok) {
-          formStatus.textContent = `Thank you, ${payload.name}! Your enquiry has been saved.`;
+          formStatus.textContent = result.email_sent
+            ? `Thank you, ${payload.name}! Your enquiry has been sent.`
+            : `Thank you, ${payload.name}! Your enquiry has been saved.`;
           enquiryForm.reset();
         } else {
-          formStatus.textContent = `Error: ${result.error}`;
+          formStatus.textContent = `Error: ${result.error || 'Something went wrong. Please try again.'}`;
         }
       } catch (err) {
         formStatus.textContent = "Could not connect to the server. Try again later.";
+      } finally {
+        submitBtn.disabled = false;
       }
     });
   </script>
